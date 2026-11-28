@@ -1,0 +1,26 @@
+GR MUSIC REFUND POLICY
+Effective November 3, 2026
+
+1. Scope and purchase channel
+This policy covers GR Music subscriptions and download-credit purchases. GR Studios AI provides GR Music support at grstudiosai@grstudios.shop. Website purchases are processed through Stripe. If a charge was made through Google Play or another app store, use that store's purchase history and refund procedure as applicable. A charge appears in Google Play purchase history only when it was processed through Google Play billing.
+
+2. Request a refund
+Visit https://legal.grstudios.shop/music/refund-request or email grstudiosai@grstudios.shop with the subject GR Music refund request. Include the email linked to your GR Music account, receipt or transaction reference, transaction date, product or plan and the reason for your request. Google Play receipts commonly use a GPA order reference. Do not send passwords, sign-in codes or full payment-card numbers. Requesting a refund does not automatically approve it or cancel a subscription.
+
+3. Review and eligibility
+We review issues such as duplicate or incorrect charges, unauthorized transactions, a purchase that was not supplied, and material technical failures that prevent the purchased service from working. We consider the purchase details, usage, the problem reported and applicable consumer protections. Contact us promptly so we can investigate. We do not promise a refund for every request, and do not exclude a refund or other remedy required by law. If approved, a merchant refund is returned through the original payment channel where available. The payment provider determines processing and crediting times.
+
+4. Subscriptions and cancellation
+Artist subscriptions and the download subscription are separate purchases. To request cancellation of website subscription renewals, contact grstudiosai@grstudios.shop with the account email and receipt reference. Support confirms the cancellation and its effective date. For subscriptions billed through an app store, use its subscription-management tools. Cancellation does not automatically refund an earlier payment, and uninstalling an app does not cancel billing.
+
+5. Download credits and supplied digital services
+Audio downloads use the allowance or credit balance shown in your account. An extra credit-funded audio download costs 160 credits. Videos cannot be downloaded. Used credits and completed digital delivery are considered when assessing a request; they do not remove mandatory consumer rights. Approved payment reversals may require a corresponding correction to unused credits, subscription access or the associated download allowance. We review suspected duplicate charges or delivery failures before making that correction.
+
+6. Mandatory rights and purchase records
+Your statutory cancellation, withdrawal, refund and other consumer rights remain in force. Regional rules and store policies may differ, and mandatory rights take precedence over this policy. We may retain limited transaction and support records for accounting, fraud prevention or legal obligations as described in the Privacy Policy. A full account-deletion request is separate from requesting a refund.
+
+7. Contact and useful links
+Refund request: https://legal.grstudios.shop/music/refund-request
+Business email: grstudiosai@grstudios.shop
+Google Play refund guidance: https://support.google.com/googleplay/answer/2479637
+Account or data deletion: https://legal.grstudios.shop/music/data-deletion
