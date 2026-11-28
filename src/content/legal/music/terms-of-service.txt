@@ -1,0 +1,63 @@
+GR STUDIOS MUSIC — TERMS OF SERVICE
+
+DRAFT FOR OWNER AND QUALIFIED LEGAL REVIEW — NOT APPROVED OR PUBLISHED
+Proposed effective date: October 20, 2026. These Terms become effective only after approval and publication.
+OWNER REVIEW REQUIRED: Review OWNER_REVIEW.md before publishing. GR Studios AI is the service brand; the legal contracting entity, principal business address, and governing jurisdiction have not been verified in the repository.
+
+SECTION 01 — ACCEPTANCE AND ELIGIBILITY
+These Terms apply to the GR Studios Music website, native Android app, music catalog, player, creator tools, messaging, downloads, and Music subscriptions (the “Service”). By using the Service, you agree to these Terms and the Music Privacy Policy and Subscription Refund and Cancellation Policy. If you do not agree, do not use the Service. You must be legally able to enter an agreement where you live. The Service is not directed to children under 13. If local law requires parental or guardian permission for you to use the Service, obtain that permission first.
+
+SECTION 02 — ACCOUNTS AND SECURITY
+The Service uses Firebase Authentication. The website supports Google sign-in; the Android app includes native Firebase email/password authentication and a Google sign-in flow when its Android OAuth configuration is enabled. You must provide accurate account information, protect access to your device and credentials, and promptly contact support if you believe your account has been used without permission. You are responsible for activity under your account to the extent permitted by law. We may ask you to verify account ownership before changing account data or acting on a request.
+
+SECTION 03 — SERVICE FEATURES AND AVAILABILITY
+The Service provides a music catalog and streaming/player features, artist and release pages, profile features, creator upload tools, messages and notifications on the website, and subscription checkout. Features can differ between web and Android. Some website library information is saved only in browser storage and does not sync to another device. The Android app currently lacks shared endpoints for likes, playlists, saved albums, and stations, as well as a completed purchase/download entitlement API. Features may change, be unavailable, or require compatible devices, network access, an account, or a qualifying plan.
+
+SECTION 04 — SUBSCRIPTIONS, BILLING, AND TAX
+The website currently advertises monthly subscriptions billed in U.S. dollars: Music Download Subscription at $5.99 per month and Artist Pro Subscription at $19.99 per month, plus applicable tax. Subscription purchases are initiated through Stripe-hosted Checkout. The price, tax, renewal date, payment method, and any updated terms shown during checkout or in a Stripe receipt apply to the transaction. A subscription is intended to renew monthly until canceled. The Service does not currently implement Google Play Billing for Music subscriptions.
+
+The Download plan is described by the website as access to eligible high-fidelity music downloads. Artist Pro is described as access to creator tools and analytics for approved artist accounts. Subscription status is recorded from Stripe events. However, the current download page includes a client-side demo activation control and does not reliably establish a paid entitlement, and subscription status is not shown to be consistently connected to every Artist Pro access check. The Android app has no completed subscription checkout or entitlement API. A local demo flag is not proof of purchase.
+
+OWNER REVIEW REQUIRED: Confirm whether these plans are actively offered, their exact features and eligibility, and secure fulfillment before publication. Do not represent subscription benefits as reliably active until the download and Artist Pro entitlements are correctly tied to verified Stripe subscription status.
+
+SECTION 05 — CANCELLATION, REFUNDS, AND PAYMENT DISPUTES
+The current website has no self-service subscription cancellation portal. To request cancellation, contact support@grstudios.shop with the account email, plan, and Stripe receipt reference. Support must confirm when cancellation takes effect. The implementation does not define whether cancellation is immediate or scheduled for the end of a paid period, or a payment-retry/grace-period rule; do not assume either. A cancellation does not automatically produce a refund.
+
+Refund requests, billing corrections, duplicate or unauthorized charges, and failed payments are addressed under the Subscription Refund and Cancellation Policy. Contact support promptly and do not send full card credentials. You may also contact your bank or payment provider about a charge or dispute. Nothing in these Terms limits mandatory consumer rights.
+
+SECTION 06 — STREAMING, DOWNLOADS, AND CONTENT LICENSES
+Music, artwork, video, and other catalog items are made available through the Service only to the extent the relevant rights holder has authorized. Listening or viewing grants a limited, personal, revocable permission to access the item through the Service; it does not transfer copyright or ownership. Do not record, scrape, redistribute, resell, publicly perform, or make derivative use of an item unless its rights holder or a separate license allows it.
+
+Where a download is available, access and permitted use depend on the item’s rights and any accompanying license. A subscription does not transfer ownership of recordings or artwork and does not grant blanket commercial, redistribution, synchronization, or public-performance rights. The Service may remove or restrict a file when required by a rights holder, law, or security need. Previously saved files cannot necessarily be recalled from a device; users remain responsible for lawful use of files they possess.
+
+SECTION 07 — USER-SUBMITTED CONTENT
+Creator tools support submission of music, audio, video, artwork, profile information, and related release metadata for storage and display through the Service. You retain ownership of content you own. You must have the rights and permissions necessary to submit the content and to authorize the requested hosting, processing, display, streaming, and delivery functions. Do not submit content that infringes another person’s rights or violates law.
+
+To operate the features you choose, the Service needs permission to store, reproduce as technically necessary, process, display, stream, and deliver submitted content to the audiences and destinations you select. This draft does not grant GR Studios AI ownership of your content or a broader promotional, commercial, sublicensing, or perpetual license. The precise scope and duration of this operational permission require owner confirmation before publication.
+
+SECTION 08 — PROHIBITED USE
+You may not use the Service to infringe copyright or other rights; upload unlawful, deceptive, or malicious material; impersonate another person; misuse another account; evade payment or access controls; interfere with servers, storage, APIs, or other users; scrape or bulk-copy content without permission; distribute malware; or use the Service in a way that violates law or these Terms. You may not use a download, stream, or creator tool to bypass a rights holder’s restrictions.
+
+SECTION 09 — COPYRIGHT COMPLAINTS
+If you believe content on the Music Service infringes your copyright, email support@grstudios.shop with your name and contact details, identification of the copyrighted work, the exact Service URL or media location, a good-faith explanation of the claimed unauthorized use, any statements required by applicable law, and your electronic or physical signature. Identify the material accurately and provide only information needed to assess the notice. We may restrict or remove content while reviewing a complaint where appropriate.
+
+The existing repository does not identify a registered copyright agent, mailing address, or verified formal counter-notice process. A person whose content is restricted may contact support with the reason they believe the restriction is mistaken; any formal counter-notice must satisfy the law that applies. OWNER REVIEW REQUIRED: Confirm the legal notice recipient, designated-agent status and address if applicable, and compliant notice/counter-notice procedure before publication.
+
+SECTION 10 — SUSPENSION, TERMINATION, AND DELETION
+We may restrict or suspend access where reasonably necessary to address suspected fraud, security abuse, unlawful content, rights complaints, non-payment, or a material breach, subject to applicable law. Where practical, we will provide notice and an opportunity to resolve the issue. You may stop using the Service at any time and request account closure by contacting support@grstudios.shop. The current implementation has no self-service account-deletion workflow; account closure does not necessarily delete all associated data or cancel a subscription. Request subscription cancellation separately and review the Privacy Policy for data requests.
+
+SECTION 11 — THIRD-PARTY SERVICES
+The Service relies on third-party services including Firebase/Google for authentication and database functions, Stripe for website checkout, Cloudflare R2 for media storage and delivery, and Supabase for certain creator/admin image-library paths. Those providers have their own terms and privacy notices. Their availability, processing, and actions are governed by their own services. The current Android app does not implement a Google Play subscription purchase flow.
+
+SECTION 12 — DISCLAIMERS AND LIABILITY
+The Service and content are provided as available. To the extent permitted by law, GR Studios AI disclaims implied warranties that cannot otherwise be excluded, including uninterrupted availability or suitability for a particular purpose. The Service may be affected by network, device, provider, licensing, maintenance, or security limitations.
+
+To the extent permitted by applicable law, GR Studios AI will not be liable for indirect, incidental, special, consequential, or punitive loss arising from use of the Service. Nothing in these Terms excludes liability or a remedy that cannot legally be excluded, including mandatory consumer protections. Any liability limitation and cap must be reviewed for the governing jurisdiction before publication.
+
+SECTION 13 — GOVERNING LAW AND DISPUTES
+The repository does not verify the operator’s legal entity, principal place of business, or governing-law jurisdiction. No governing law, court, arbitration requirement, or mandatory dispute procedure is selected in this draft. Applicable mandatory consumer rights remain unaffected.
+
+OWNER REVIEW REQUIRED: Confirm the contracting entity, business address, governing law, venue, and any dispute-resolution language with qualified counsel before publication. Do not publish a jurisdiction or legal entity based only on an artist profile location or brand name.
+
+SECTION 14 — CHANGES AND CONTACT
+We may update these Terms when the Service or applicable requirements change. The approved version and effective date will be displayed on the Music website and in the native app. For account, subscription, copyright, or general support questions, contact support@grstudios.shop.

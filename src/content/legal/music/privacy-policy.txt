@@ -1,0 +1,58 @@
+GR STUDIOS MUSIC — PRIVACY POLICY
+
+DRAFT FOR OWNER AND QUALIFIED LEGAL REVIEW — NOT APPROVED OR PUBLISHED
+Proposed effective date: October 20, 2026. This date becomes effective only after approval and publication.
+OWNER REVIEW REQUIRED: Review OWNER_REVIEW.md before publishing. GR Studios AI is the service brand; the legal contracting entity, principal business address, data-region commitments, retention periods, and governing jurisdiction have not been verified in the repository.
+
+SECTION 01 — WHO AND WHAT THIS POLICY COVERS
+This policy describes information processed when you use the GR Studios Music website, native Android app, account features, music catalog, playback, creator tools, messages, or subscription checkout. It is based on the repository implementation reviewed for this draft. Features can differ by platform and some account/library features are local to a browser or are not yet available in the Android app.
+
+SECTION 02 — ACCOUNT AND AUTHENTICATION INFORMATION
+GR Studios Music uses Firebase Authentication. The website currently supports Google sign-in. The Android source includes Firebase email-and-password sign-in and registration and a native Google Credential Manager flow when the Android OAuth setup is enabled. Firebase may process your email address, Firebase user identifier (UID), authentication provider, provider profile name and photo, sign-in state, and account timestamps. Firebase stores authentication credentials and session data; the app does not receive your Google password.
+
+SECTION 03 — PROFILE AND CREATOR INFORMATION
+The Music website reads and writes profile records associated with a Firebase UID in Firestore. Depending on what you provide, profile fields can include display name, username, biography/about text, website link, profile photo URL, cover image URL, and profile or creator settings. Profile photos, banners, artwork, audio, and video may be uploaded through creator tools to configured media storage, including Cloudflare R2. The website also stores catalog and artist profile metadata in Firestore. Public catalog, profile, or media fields may be visible to other visitors when the feature publishes them.
+
+SECTION 04 — PLAYBACK, LIBRARY, AND DEVICE STORAGE
+The website can record listening progress associated with your Firebase UID, including track identifier, playback position and duration, played time, session identifier, platform label, and update times. The server stores listening state/history in Firestore. The website also uses browser local storage for some likes, playlists, artist-profile cache, preferences, and a bounded offline listening-progress outbox. These local values are stored in that browser and are not a reliable cross-device backup. The service also has Firestore playlist records used by server-side playlist-conversion features; the current Firestore rules allow public reads of those records. Treat information placed in those Firestore playlist records as publicly readable until their intended visibility is verified. The reviewed Android app does not provide a shared user-library endpoint for likes, playlists, saved albums, or stations, and it does not currently implement an authenticated download-entitlement API.
+
+SECTION 05 — MESSAGES AND NOTIFICATIONS
+The website's message feature stores conversation and message records in Firestore and uses a client-side encryption implementation for message contents. Public encryption keys are stored in Firestore; the website keeps private key material in browser storage and does not provide server-side recovery of a lost private key. This describes the current website implementation, not a guarantee that every message on every client is encrypted or that compromise of a device or account cannot expose content. The Android app does not currently provide the same full messaging feature.
+
+In-app notifications are stored in Firestore and can include a recipient UID, message or activity text, destination link, read state, and timestamps. A notification may reveal a message or activity preview on the device or account where it appears.
+
+SECTION 06 — SUBSCRIPTION AND PAYMENT INFORMATION
+The website sends subscription purchases to Stripe-hosted Checkout. The current plans are advertised as monthly subscriptions. The Music server stores subscription-related records in Firestore, which may include the Firebase UID, customer email, Stripe customer and subscription identifiers, plan/price identifier, subscription status, period-end timestamp, and update time. The checkout provider processes card or other payment credentials and tax details. The reviewed application code does not store full card numbers or security codes in Firestore.
+
+SECTION 07 — SERVICE PROVIDERS AND SHARING
+The service uses Firebase Authentication and Firestore for account, profile, catalog, subscription status, message, notification, and listening data described above. Cloudflare R2 is configured for music, album artwork, video, and other media storage/delivery. Stripe processes website payments. Supabase is configured and used by certain creator/admin image-library paths. These providers process information as needed to deliver their services under their own terms and privacy practices.
+
+We may also disclose information when needed to respond to a lawful request, protect users or the service, investigate suspected fraud or security incidents, enforce service terms, or complete a business transfer. The repository does not identify a complete list of hosting, support, email, or infrastructure subprocessors, nor does it establish a data-sale or targeted-advertising practice. This draft does not make a blanket claim that information is never shared or sold; the operator must confirm any additional uses before publication.
+
+SECTION 08 — DIAGNOSTICS AND TECHNICAL INFORMATION
+The Music server writes operational logs for API errors, payment webhook events, uploads, and account or subscription operations. The reviewed app dependencies do not show a dedicated third-party advertising or analytics SDK. Hosting, network, Firebase, Stripe, Cloudflare, and Supabase services may process connection, device, request, or diagnostic information as part of their own operations. The repository does not specify a complete list of collected device identifiers, IP-log retention, or analytics settings.
+
+SECTION 09 — HOW INFORMATION IS USED
+Information is used to authenticate accounts; operate profiles, creator tools, playback, media delivery, messages and notifications; store listening and subscription state; process billing and support requests; troubleshoot service failures; protect accounts and infrastructure; and meet legal obligations. Where applicable law requires consent for a particular use, that use should occur only after valid consent is obtained.
+
+SECTION 10 — RETENTION AND ACCOUNT DELETION
+The reviewed source does not define a complete retention schedule and has no user-facing account-deletion workflow. Firestore records, uploaded media, local browser data, and provider transaction records may remain until removed through the applicable system or provider. Closing or signing out of an account does not automatically delete those records.
+
+To request access, correction, or deletion, email support@grstudios.shop from the account address and identify the Firebase UID if available. Do not include passwords or payment-card details. We will review the request and determine what can be actioned in the systems we control, subject to identity verification, technical limits, legal obligations, and records retained by providers. This draft does not promise a deletion deadline or that all backups/provider records can be immediately erased.
+
+OWNER REVIEW REQUIRED: Establish a working request-handling process, retention schedule, and deletion procedure before publishing. Identify which Firestore collections, R2 objects, Supabase assets, message records, local caches, and Stripe records are removed or retained when an account is closed.
+
+SECTION 11 — SECURITY
+The service relies on Firebase and other provider security controls, application authentication, and access restrictions configured for each feature. The website's message implementation encrypts message content client-side as described above; this does not mean profile, payment status, listening history, metadata, or all stored data is end-to-end encrypted. No service or transmission method can be guaranteed completely secure. The repository does not document a complete security-control audit or a breach-response schedule.
+
+SECTION 12 — CHILDREN AND AGE
+GR Studios Music is not designed for children under 13, and the existing Music privacy materials state that the service is not directed to children. We do not knowingly seek personal information from a child under 13. If you believe a child has provided information, contact support@grstudios.shop so the request can be reviewed. The operator must confirm any higher age threshold or parental-consent requirements applicable in the places where the service is offered.
+
+SECTION 13 — YOUR PRIVACY RIGHTS
+Depending on your location, you may have rights to request access to, correction of, deletion of, or a copy of personal information, or to object to or restrict certain processing. To make a request, contact support@grstudios.shop. We may need to verify your identity and may retain information where the law permits or requires. The rights available, response periods, and complaint authority depend on applicable law; this draft does not select a governing jurisdiction.
+
+SECTION 14 — INTERNATIONAL PROCESSING
+Firebase/Google, Stripe, Cloudflare, and Supabase operate services that may process information in more than one country. The repository does not establish the selected data regions or the contractual transfer safeguards for this Music deployment. OWNER REVIEW REQUIRED: Confirm the actual provider regions, transfer mechanisms, and disclosures required for the locations where Music is offered.
+
+SECTION 15 — CHANGES AND CONTACT
+We may revise this policy when data practices or legal requirements change. After approval, the current version and effective date will be made available on the Music website and in the native app. For privacy requests or questions, contact support@grstudios.shop.

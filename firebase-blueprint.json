@@ -1,0 +1,274 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and account settings.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "maxLength": 100 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "coverUrl": { "type": "string", "maxLength": 1000 },
+        "coverURL": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ArtistProfile": {
+      "title": "Artist Profile",
+      "description": "Global artist settings and branding.",
+      "type": "object",
+      "properties": {
+        "artistName": { "type": "string", "maxLength": 100 },
+        "artistBrand": { "type": "string", "maxLength": 100 },
+        "label": { "type": "string", "maxLength": 100 },
+        "artistType": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "maxLength": 100 },
+        "location": { "type": "string", "maxLength": 200 },
+        "shortDescription": { "type": "string", "maxLength": 500 },
+        "biography": { "type": "string", "maxLength": 5000 },
+        "longDescription": { "type": "string", "maxLength": 5000 },
+        "creativePhilosophy": { "type": "string", "maxLength": 1000 },
+        "website": { "type": "string", "maxLength": 1000 },
+        "email": { "type": "string", "maxLength": 255 },
+        "discordUrl": { "type": "string", "maxLength": 1000 },
+        "soundCloudUrl": { "type": "string", "maxLength": 1000 },
+        "featuredImageId": { "type": "string", "maxLength": 128 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "coverUrl": { "type": "string", "maxLength": 1000 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "policies": { "type": "object" },
+        "updatedAt": { "type": "object" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      }
+    },
+    "MusicRelease": {
+      "title": "Music Release",
+      "description": "Track or single release in the catalog.",
+      "type": "object",
+      "properties": {
+        "songTitle": { "type": "string", "maxLength": 200 },
+        "trackNumber": { "type": "number" },
+        "album": { "type": "string", "maxLength": 200 },
+        "releaseType": { "type": "string", "enum": ["Album", "Single", "EP", "SoundCloud Release", "Promotional", "Experimental"] },
+        "releaseDate": { "type": "string", "maxLength": 20 },
+        "genre": { "type": "string", "maxLength": 100 },
+        "musicStyle": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "lyricsStatus": { "type": "string", "enum": ["Available", "Instrumental", "Vocal / Beatbox", "Pending"] },
+        "audioUrl": { "type": "string", "maxLength": 1000 },
+        "videoUrl": { "type": "string", "maxLength": 1000 },
+        "mediaType": { "type": "string", "enum": ["audio", "video"] },
+        "coverArtwork": { "type": "string", "maxLength": 1000 },
+        "published": { "type": "boolean" },
+        "scheduledReleaseDate": { "type": "string", "maxLength": 50 },
+        "updatedAt": { "type": "object" }
+      }
+    },
+    "Album": {
+      "title": "Album",
+      "description": "Album record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "coverArtwork": { "type": "string", "maxLength": 1000 },
+        "genre": { "type": "string", "maxLength": 100 },
+        "releaseDate": { "type": "string", "maxLength": 20 },
+        "published": { "type": "boolean" },
+        "scheduledReleaseDate": { "type": "string", "maxLength": 50 },
+        "updatedAt": { "type": "object" }
+      }
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "Playlist record.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "object" }
+      }
+    },
+    "Spotlight": {
+      "title": "Spotlight",
+      "description": "Spotlight items pinned by artist.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "items": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "TrackPlay": {
+      "title": "Track Play",
+      "description": "Record of a track being played.",
+      "type": "object",
+      "properties": {
+        "trackId": { "type": "string", "maxLength": 128 },
+        "listenerUid": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "timestamp": { "type": "object" }
+      }
+    },
+    "ArtistImage": {
+      "title": "Artist Image",
+      "description": "Gallery or promotional image.",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string", "maxLength": 1000 },
+        "title": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "enum": ["portraits", "promotional", "artwork", "albums", "gallery"] },
+        "featured": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "published": { "type": "boolean" },
+        "uploadDate": { "type": "string", "maxLength": 20 }
+      }
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "System or artist announcement.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "date": { "type": "string", "maxLength": 20 },
+        "category": { "type": "string", "enum": ["Release", "Notice", "Licensing", "Studio Update"] },
+        "content": { "type": "string", "maxLength": 5000 },
+        "pinned": { "type": "boolean" },
+        "published": { "type": "boolean" }
+      }
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A conversation between two users.",
+      "type": "object",
+      "properties": {
+        "participants": { "type": "array", "items": { "type": "string" } },
+        "lastMessage": { "type": "string" },
+        "lastMessageAt": { "type": "object" },
+        "unreadCount": { "type": "object" }
+      }
+    },
+    "Message": {
+      "title": "Message",
+      "description": "An individual chat message.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "content": { "type": "string", "maxLength": 5000 },
+        "timestamp": { "type": "object" }
+      }
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "A social notification.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["like", "repost", "follow", "message", "mention", "release"] },
+        "fromUserId": { "type": "string" },
+        "toUserId": { "type": "string" },
+        "trackId": { "type": "string" },
+        "albumId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "timestamp": { "type": "object" }
+      }
+    },
+    "UserPublicKey": {
+      "title": "User Public Key",
+      "description": "A user's public encryption key.",
+      "type": "object",
+      "properties": {
+        "publicKey": { "type": "string" },
+        "updatedAt": { "type": "object" }
+      }
+    },
+    "UserRepost": {
+      "title": "User Repost",
+      "description": "A reposted track or album.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "trackId": { "type": "string", "maxLength": 128 },
+        "trackTitle": { "type": "string", "maxLength": 200 },
+        "originalCreatorName": { "type": "string", "maxLength": 100 },
+        "coverArtwork": { "type": "string", "maxLength": 1000 },
+        "repostedAt": { "type": "object" }
+      }
+    },
+    "VinylRelease": {
+      "title": "Vinyl Release",
+      "description": "A limited edition vinyl pressing.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "price": { "type": "string", "maxLength": 50 },
+        "pressingQuantity": { "type": "number" },
+        "artworkUrl": { "type": "string", "maxLength": 1000 },
+        "preorderUrl": { "type": "string", "maxLength": 1000 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "status": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "object" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile data."
+    },
+    "/settings/artist": {
+      "schema": "ArtistProfile",
+      "description": "Global artist profile settings."
+    },
+    "/artist_catalog/{trackId}": {
+      "schema": "MusicRelease",
+      "description": "Individual tracks and singles."
+    },
+    "/albums/{albumId}": {
+      "schema": "Album",
+      "description": "Album collections."
+    },
+    "/playlists/{playlistId}": {
+      "schema": "Playlist",
+      "description": "User or system playlists."
+    },
+    "/user_spotlight/{userId}": {
+      "schema": "Spotlight",
+      "description": "Pinned items for artist profile."
+    },
+    "/track_plays/{playId}": {
+      "schema": "TrackPlay",
+      "description": "Track play analytics."
+    },
+    "/artist_images/{imageId}": {
+      "schema": "ArtistImage",
+      "description": "Gallery and promotional images."
+    },
+    "/artist_announcements/{annId}": {
+      "schema": "Announcement",
+      "description": "Artist system announcements."
+    },
+    "/conversations/{convId}": {
+      "schema": "Conversation",
+      "description": "User-to-user conversation headers."
+    },
+    "/conversations/{convId}/messages/{msgId}": {
+      "schema": "Message",
+      "description": "Individual messages in a conversation."
+    },
+    "/notifications/{notifId}": {
+      "schema": "Notification",
+      "description": "Social and system activity notifications."
+    },
+    "/user_public_keys/{userId}": {
+      "schema": "UserPublicKey",
+      "description": "Public encryption keys for users."
+    },
+    "/user_reposts/{repostId}": {
+      "schema": "UserRepost",
+      "description": "Reposted music items."
+    },
+    "/vinyl_releases/{vinylId}": {
+      "schema": "VinylRelease",
+      "description": "Physical vinyl records."
+    }
+  }
+}
