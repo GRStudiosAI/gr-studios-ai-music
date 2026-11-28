@@ -1,0 +1,13 @@
+{
+  "name": "@grstudios/music-frontend",
+  "private": true,
+  "workspaces": [
+    "website"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "check:source": "node scripts/check-source-boundary.mjs",
+    "prebuild": "npm run check:source"
+  }
+}

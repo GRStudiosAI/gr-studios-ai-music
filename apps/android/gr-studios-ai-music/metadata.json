@@ -1,0 +1,6 @@
+{
+  "name": "GR Music",
+  "description": "GR Studios Music Portal - Stream music, explore feeds, discovery search, library and playback control",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

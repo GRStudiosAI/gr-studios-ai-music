@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Firebase Google sign-in is enabled and this app's debug signing SHA-1 is registered. -->
+    <bool name="native_google_sign_in_configured">true</bool>
+</resources>
