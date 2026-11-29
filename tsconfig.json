@@ -25,10 +25,18 @@
     "noEmit": true,
     "types": [
       "vite/client",
-      "vite-plugin-pwa/client"
+      "vite-plugin-pwa/client",
+      "node"
     ]
   },
   "exclude": [
+    "src",
+    "test",
+    "js",
+    "public",
+    "_migration"
+  ],
+  "include": [
     "vite.config.ts"
   ]
 }

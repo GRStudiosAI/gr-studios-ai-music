@@ -1,0 +1,5 @@
+{
+  "apiOrigin": "",
+  "firebase": { "apiKey": "", "projectId": "", "authDomain": "", "databaseId": "" },
+  "firebaseSdkVersion": "12.19.0"
+}

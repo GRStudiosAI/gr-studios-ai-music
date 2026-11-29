@@ -3,10 +3,48 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import path from 'path';
-import { defineConfig } from 'vite';
+import { readdirSync, readFileSync } from 'node:fs';
+import { defineConfig, type Plugin } from 'vite';
 
 export default defineConfig(() => {
-  const appBase = process.env.PLATFORM_ASSET_BASE || '/';
+  const appBase = '/';
+
+  const githubPagesFiles: Plugin = {
+    name: 'music-github-pages-files',
+    apply: 'build',
+    generateBundle() {
+      const root = path.resolve(__dirname);
+      for (const fileName of ['CNAME', '.nojekyll']) {
+        this.emitFile({
+          type: 'asset',
+          fileName,
+          source: readFileSync(path.join(root, fileName)),
+        });
+      }
+
+      const emitDirectory = (directory: string, outputDirectory: string, excludedDirectories: string[] = []) => {
+        for (const entry of readdirSync(directory, { withFileTypes: true })) {
+          const sourcePath = path.join(directory, entry.name);
+          const outputPath = path.posix.join(outputDirectory, entry.name);
+          if (entry.isDirectory()) {
+            const relativePath = path.relative(root, sourcePath).split(path.sep).join('/');
+            if (!excludedDirectories.includes(relativePath)) {
+              emitDirectory(sourcePath, outputPath, excludedDirectories);
+            }
+          } else if (entry.isFile()) {
+            this.emitFile({
+              type: 'asset',
+              fileName: outputPath,
+              source: readFileSync(sourcePath),
+            });
+          }
+        }
+      };
+
+      emitDirectory(path.join(root, 'data'), 'data');
+      emitDirectory(path.join(root, 'public'), '', ['public/uploads']);
+    },
+  };
 
   return {
     base: appBase,
@@ -118,13 +156,19 @@ export default defineConfig(() => {
           type: 'module',
         },
       }),
+      githubPagesFiles,
     ],
 
     build: {
       target: 'esnext',
       minify: 'esbuild',
       cssCodeSplit: true,
+      copyPublicDir: false,
       rollupOptions: {
+        input: {
+          index: path.resolve(__dirname, 'index.html'),
+          notFound: path.resolve(__dirname, '404.html'),
+        },
         output: {
           manualChunks(id) {
             if (!id.includes('node_modules')) return;

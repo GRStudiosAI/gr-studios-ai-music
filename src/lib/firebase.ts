@@ -1,15 +1,22 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
-import firebaseConfig from '../../firebase-applet-config.json';
 
-const firebaseApiKey = import.meta.env.VITE_FIREBASE_API_KEY;
-if (!firebaseApiKey) {
-  throw new Error('VITE_FIREBASE_API_KEY must be configured for Music.');
+const firebaseApiKey = import.meta.env.VITE_FIREBASE_API_KEY?.trim();
+const firebaseProjectId = import.meta.env.VITE_FIREBASE_PROJECT_ID?.trim();
+const firebaseAuthDomain = import.meta.env.VITE_FIREBASE_AUTH_DOMAIN?.trim();
+const firestoreDatabaseId = import.meta.env.VITE_FIRESTORE_DATABASE_ID?.trim();
+
+if (!firebaseApiKey || !firebaseProjectId) {
+  throw new Error('VITE_FIREBASE_API_KEY and VITE_FIREBASE_PROJECT_ID must be configured for Music.');
 }
 
-const app = initializeApp({ ...firebaseConfig, apiKey: firebaseApiKey });
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+const app = initializeApp({
+  apiKey: firebaseApiKey,
+  authDomain: firebaseAuthDomain || `${firebaseProjectId}.firebaseapp.com`,
+  projectId: firebaseProjectId,
+});
+export const db = firestoreDatabaseId ? getFirestore(app, firestoreDatabaseId) : getFirestore(app);
 export const auth = getAuth();
 
 export enum OperationType {

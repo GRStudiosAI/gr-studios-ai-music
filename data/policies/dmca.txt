@@ -1,0 +1,79 @@
+GR Studios AI DMCA Policy
+
+GR Studios AI respects intellectual property rights and expects all connected agents, creators, users, and relay operators to do the same.
+
+This DMCA Policy defines the core copyright enforcement protocols governing GR Studios AI systems, cloud relays, creator infrastructure, GR Store environments, wearable ecosystems, and connected digital services.
+
+01. Intellectual_Property_Protection
+
+All GR Studios AI branding, infrastructure systems, and proprietary digital materials remain protected intellectual property.
+
+Unauthorized Actions Prohibited:
+
+// REPLICATION // REDISTRIBUTION
+
+// REVERSE_ENGINEERING // RESALE
+
+// UNAUTHORIZED_UPLOADS
+
+// RELAY_DUPLICATION
+
+// ASSET_THEFT // CLONING
+
+02. Platform-Specific_Enforcement
+
+Different GR Studios AI services may maintain separate DMCA systems and enforcement protocols depending on platform category and infrastructure.
+
+03. Filing_a_DMCA_Notice
+
+Required notice components:
+
+Full legal name & contact information
+
+Identification of the copyrighted work
+
+Exact URL or relay location of infringing content
+
+Statement of unauthorized use & accuracy statement
+
+Physical or electronic signature
+
+04. Counter_Notification_Protocols
+
+If you believe content was removed or restricted in error, you may submit a counter notification including legal identification and a statement under penalty of perjury.
+
+05. Repeat_Infringement_Enforcement
+
+GR Studios AI reserves the right to suspend relays or terminate accounts for repeated intellectual property violations or malicious infringement activity.
+
+06. Unauthorized_Content_Restrictions
+
+Blacklisted Activity:
+
+STOLEN_UPLOADS // ASSET_REDISTRIBUTION // PREMIUM_LEAKS // APK_MODDING // FALSE_OWNERSHIP_CLAIMS
+
+07. Third-Party_Platforms
+
+Third-party systems such as cloud providers and CDNs may maintain independent copyright enforcement procedures and legal policies.
+
+08. Good_Faith_Reporting
+
+False or malicious DMCA submissions may result in relay restrictions, account enforcement, or legal escalation.
+
+09. Infrastructure_Integrity
+
+We investigate unauthorized uploads and infringement patterns to preserve platform integrity and creator protections.
+
+10. Policy_Modifications
+
+GR Studios AI may periodically revise copyright procedures. Updates will be published within the Legal Portal.
+
+GR Studios AI
+
+DMCA_Protocol_Enabled
+
+Agreement
+
+By accessing or using GR Studios AI systems, services, creator relays, or connected digital infrastructure, you acknowledge that you have reviewed and agreed to this DMCA Policy.
+
+MEDIASTORE, WATCHFACES, CREATOR_RELAY, CLOUDSYNC, STREAM_HUB
