@@ -1,0 +1,18 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /support_attachments/{uid}/{path=**} {
+      allow read: if request.auth != null && (request.auth.uid == uid || (request.auth.token.email_verified == true && request.auth.token.email == 'batmanbeyond349@gmail.com'));
+      allow write: if request.auth != null && request.auth.uid == uid && request.resource != null && request.resource.size < 10 * 1024 * 1024 && request.resource.contentType.matches('image/.*');
+    }
+    match /users/{uid}/{path=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == uid &&
+        (request.resource == null || (request.resource.size < 10 * 1024 * 1024 && request.resource.contentType.matches('image/.*')));
+    }
+    match /{path=**} {
+      allow read: if !path.matches('support_attachments/.*');
+      allow write: if request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'batmanbeyond349@gmail.com';
+    }
+  }
+}

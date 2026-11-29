@@ -1,0 +1,297 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global Hardened Helpers
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function isSignedIn() { return request.auth != null; }
+    function isVerified() { return isSignedIn() && request.auth.token.email_verified == true; }
+    function isOwner(userId) { return isSignedIn() && request.auth.uid == userId; }
+    
+    // Admin & Artist Role Validation
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email_verified == true && request.auth.token.email.lower() == 'batmanbeyond349@gmail.com';
+    }
+
+    function isArtistOrAdmin() {
+      return isAdmin() || (isSignedIn() && exists(/databases/$(database)/documents/user_subscriptions/$(request.auth.uid)) &&
+        (get(/databases/$(database)/documents/user_subscriptions/$(request.auth.uid)).data.get('artistPro', {}).get('status', '') == 'active' ||
+         get(/databases/$(database)/documents/user_subscriptions/$(request.auth.uid)).data.get('artistVip', {}).get('status', '') == 'active'));
+    }
+
+    // WatchFace Validation
+    function isValidWatchFace(data) {
+      return data.keys().hasOnly(['name', 'description', 'imageUrl', 'playStoreUrl', 'packageName', 'version', 'category', 'tags', 'releaseDate', 'featured', 'createdAt', 'updatedAt', 'createdBy', 'updatedBy'])
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 100
+        && data.description is string && data.description.size() <= 2000
+        && data.imageUrl is string && data.imageUrl.size() <= 1000
+        && data.playStoreUrl is string && data.playStoreUrl.size() <= 1000
+        && data.packageName is string && data.packageName.size() <= 200
+        && data.version is string && data.version.size() <= 50
+        && data.category is string && data.category.size() <= 50
+        && data.tags is list && data.tags.size() <= 20 && (data.tags.size() == 0 || data.tags[0] is string)
+        && data.releaseDate is string && data.releaseDate.size() <= 50
+        && data.featured is bool
+        && data.updatedBy == request.auth.uid;
+    }
+
+    match /watchfaces/{watchFaceId} {
+      allow read: if true;
+      allow create: if isValidId(watchFaceId) && isAdmin() && isValidWatchFace(incoming()) && incoming().createdBy == request.auth.uid && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(watchFaceId) && isAdmin() && isValidWatchFace(incoming()) && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time && incoming().createdBy == existing().createdBy;
+      allow delete: if isValidId(watchFaceId) && isAdmin();
+    }
+
+    // --- Entity Validation Blueprints ---
+
+    function isValidUser(data) {
+      let optionalKeys = ['uid', 'email', 'displayName', 'photoURL', 'photoUrl', 'coverUrl', 'coverURL', 'bio', 'about', 'aboutMe', 'websiteUrl', 'username', 'updatedAt', 'createdAt'];
+      return data.keys().hasOnly(optionalKeys) &&
+             (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 100));
+    }
+
+    function isValidMusicRelease(data) {
+      let requiredKeys = ['songTitle', 'published'];
+      let optionalKeys = [
+        'id', 'trackNumber', 'album', 'releaseType', 'releaseDate', 'genre', 'musicStyle',
+        'description', 'lyricsStatus', 'audioUrl', 'videoUrl', 'mediaType', 'mimeType',
+        'subtitlesUrl', 'subtitlesLabel', 'audioOnly', 'coverArtwork', 'soundcloudAlbumUrl',
+        'soundCloudUrl', 'streamingLinks', 'explicit', 'isrc', 'upc', 'copyright',
+        'credits', 'published', 'displayOrder', 'scheduledReleaseDate', 'tracks',
+        'isAlbumTrack', 'parentAlbumId', 'publishingDestinations', 'ownerUid', 'userId',
+        'updatedAt', 'createdAt'
+      ];
+      return data.keys().hasAll(requiredKeys) &&
+             data.songTitle is string && data.songTitle.size() <= 200 &&
+             data.published is bool &&
+             (!('description' in data) || (data.description is string && data.description.size() <= 5000));
+    }
+
+    // --- Match Blocks ---
+
+    match /users/{userId} {
+      allow get, list: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) && isValidUser(incoming());
+      allow update: if isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(
+        ['uid', 'email', 'displayName', 'photoURL', 'photoUrl', 'coverUrl', 'coverURL', 'bio', 'about', 'aboutMe', 'websiteUrl', 'username', 'updatedAt']);
+      match /{privateCollection}/{entryId} {
+        allow read, write: if isOwner(userId) && privateCollection in ['library', 'downloads', 'listening_history', 'listening_sessions', 'preferences'];
+      }
+    }
+
+    match /download_wallets/{uid} { allow read: if isOwner(uid); allow write: if false; }
+    match /download_usage/{id} { allow read: if isSignedIn() && existing().uid == request.auth.uid; allow write: if false; }
+    match /download_tickets/{id} { allow read: if isSignedIn() && existing().uid == request.auth.uid; allow write: if false; }
+    match /credit_purchases/{id} { allow read: if isSignedIn() && existing().uid == request.auth.uid; allow write: if false; }
+    match /user_subscriptions/{userId} {
+      allow read: if isOwner(userId);
+      allow write: if false;
+    }
+    match /settings/{settingId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /artist_catalog/{trackId} {
+      allow read: if existing().get('published', false) == true || existing().get('isPublic', false) == true || (isSignedIn() && (existing().get('ownerUid', '') == request.auth.uid || existing().get('userId', '') == request.auth.uid || existing().get('artistId', '') == request.auth.uid || isAdmin()));
+      allow create: if isAdmin();
+      allow update: if isArtistOrAdmin() && incoming().get('ownerUid', '') == existing().get('ownerUid', '') && incoming().get('userId', '') == existing().get('userId', '') && isSignedIn() && isValidId(trackId) && isValidMusicRelease(incoming()) && (existing().ownerUid == request.auth.uid || existing().userId == request.auth.uid || isAdmin());
+      allow delete: if isSignedIn() && isValidId(trackId) && (existing().ownerUid == request.auth.uid || existing().userId == request.auth.uid || isAdmin());
+    }
+
+    match /albums/{albumId} {
+      allow read: if existing().get('published', false) == true || existing().get('isPublic', false) == true || (isSignedIn() && (existing().get('ownerUid', '') == request.auth.uid || existing().get('userId', '') == request.auth.uid || existing().get('artistId', '') == request.auth.uid || isAdmin()));
+      allow create: if isAdmin();
+      allow update: if isArtistOrAdmin() && incoming().get('ownerUid', '') == existing().get('ownerUid', '') && incoming().get('userId', '') == existing().get('userId', '') && incoming().get('artistId', '') == existing().get('artistId', '') && isSignedIn() && isValidId(albumId) && (existing().ownerUid == request.auth.uid || existing().userId == request.auth.uid || existing().artistId == request.auth.uid || isAdmin());
+      allow delete: if isSignedIn() && isValidId(albumId) && (existing().ownerUid == request.auth.uid || existing().userId == request.auth.uid || existing().artistId == request.auth.uid || isAdmin());
+    }
+
+    match /playlists/{playlistId} {
+      allow read: if existing().get('published', false) == true || existing().get('isPublic', false) == true || (isSignedIn() && (existing().get('ownerUid', '') == request.auth.uid || existing().get('userId', '') == request.auth.uid || existing().get('artistId', '') == request.auth.uid || isAdmin()));
+      allow create: if isAdmin();
+      allow update: if incoming().get('ownerUid', '') == existing().get('ownerUid', '') && incoming().get('userId', '') == existing().get('userId', '') && isSignedIn() && isValidId(playlistId) && (existing().ownerUid == request.auth.uid || existing().userId == request.auth.uid || isAdmin());
+      allow delete: if isSignedIn() && (existing() == null || existing().ownerUid == request.auth.uid || existing().userId == request.auth.uid || isAdmin());
+    }
+
+    match /user_spotlight/{userId} {
+      allow read: if true;
+      allow create, update, delete: if isOwner(userId) && isValidId(userId);
+    }
+
+    match /track_plays/{playId} {
+      allow create: if isSignedIn() && isValidId(playId);
+      allow read: if isAdmin();
+    }
+
+    match /artist_images/{imageId} {
+      allow read: if true;
+      allow create: if isSignedIn() && (incoming().get('ownerUid', incoming().get('userId', '')) == request.auth.uid || isAdmin());
+      allow update: if isSignedIn() && (existing().get('ownerUid', existing().get('userId', '')) == request.auth.uid || isAdmin()) && incoming().get('ownerUid', '') == existing().get('ownerUid', '') && incoming().get('userId', '') == existing().get('userId', '');
+      allow delete: if isSignedIn() && (existing().get('ownerUid', existing().get('userId', '')) == request.auth.uid || isAdmin());
+    }
+
+    match /artist_announcements/{annId} {
+      allow read: if true;
+      allow create: if isSignedIn() && (incoming().get('ownerUid', incoming().get('userId', '')) == request.auth.uid || isAdmin());
+      allow update: if isSignedIn() && (existing().get('ownerUid', existing().get('userId', '')) == request.auth.uid || isAdmin()) && incoming().get('ownerUid', '') == existing().get('ownerUid', '') && incoming().get('userId', '') == existing().get('userId', '');
+      allow delete: if isSignedIn() && (existing().get('ownerUid', existing().get('userId', '')) == request.auth.uid || isAdmin());
+    }
+    
+    match /public_profiles/{uid} {
+      allow read: if true;
+      allow create: if isOwner(uid) && incoming().uid == uid && incoming().keys().hasOnly(['uid','displayName','username','photoURL','updatedAt','bio','about','coverUrl','websiteUrl']);
+      allow update: if isOwner(uid) && incoming().uid == uid && incoming().diff(existing()).affectedKeys().hasOnly(['uid','displayName','username','photoURL','updatedAt','bio','about','coverUrl','websiteUrl']);
+    }
+    match /system_notifications/{id} { allow read: if isSignedIn(); allow write: if isAdmin(); }
+    match /follows/{id} { allow read: if true; allow write: if false; }
+    match /direct_conversations/{conversationId} {
+      allow read: if isSignedIn() && request.auth.uid in resource.data.participants;
+      allow create: if isSignedIn() &&
+        incoming().participants is list && incoming().participants.size() == 2 &&
+        request.auth.uid in incoming().participants &&
+        incoming().participants[0] is string && incoming().participants[1] is string &&
+        incoming().participants[0] != incoming().participants[1] &&
+        incoming().participantNames is map &&
+        incoming().lastMessage is string && incoming().lastMessage.size() <= 2000 &&
+        incoming().lastSenderUid == '' && incoming().createdAt is timestamp && incoming().updatedAt is timestamp;
+      allow update: if isSignedIn() && request.auth.uid in resource.data.participants &&
+        request.resource.data.participants == resource.data.participants &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMessage', 'lastSenderUid', 'updatedAt']) &&
+        request.resource.data.lastMessage is string && request.resource.data.lastMessage.size() <= 2000 &&
+        request.resource.data.lastSenderUid == request.auth.uid && request.resource.data.updatedAt is timestamp;
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        function isParticipant() {
+          return isSignedIn() && request.auth.uid in
+            get(/databases/$(database)/documents/direct_conversations/$(conversationId)).data.participants;
+        }
+        allow read: if isParticipant();
+        allow create: if isParticipant() && incoming().senderUid == request.auth.uid &&
+          incoming().senderName is string && incoming().senderName.size() <= 120 &&
+          incoming().content is string && incoming().content.size() > 0 && incoming().content.size() <= 2000 &&
+          incoming().createdAt is timestamp &&
+          incoming().keys().hasOnly(['senderUid', 'senderName', 'content', 'createdAt']);
+        allow update, delete: if false;
+      }
+    }
+
+    // --- Messaging & Social ---
+
+    match /conversations/{convId} {
+      allow read: if isSignedIn() && request.auth.uid in existing().participants;
+      allow create: if isSignedIn() && request.auth.uid in incoming().participants;
+      allow update: if isSignedIn() && request.auth.uid in existing().participants && incoming().participants == existing().participants;
+    }
+
+    match /conversations/{convId}/messages/{msgId} {
+      allow read: if isSignedIn() && request.auth.uid in get(/databases/$(database)/documents/conversations/$(convId)).data.participants;
+      allow create: if isSignedIn() && request.auth.uid == incoming().senderId && 
+                    request.auth.uid in get(/databases/$(database)/documents/conversations/$(convId)).data.participants;
+    }
+
+    match /notifications/{id} {
+      allow read: if isOwner(existing().get('recipientUid', existing().get('toUserId','')));
+      allow update: if isOwner(existing().get('recipientUid', existing().get('toUserId',''))) && incoming().diff(existing()).affectedKeys().hasOnly(['isRead','read']);
+      allow delete: if isOwner(existing().get('recipientUid', existing().get('toUserId','')));
+      allow create: if false;
+    }
+    match /user_public_keys/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId);
+    }
+    
+    match /user_reposts/{repostId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if isSignedIn() && request.auth.uid == incoming().userId;
+      allow delete: if isSignedIn() && (request.auth.uid == existing().userId || isAdmin());
+    }
+
+    match /vinyl_releases/{vinylId} {
+      allow read: if true;
+      allow create: if isSignedIn() && incoming().get('userId', incoming().get('ownerUid', '')) == request.auth.uid;
+      allow update, delete: if isSignedIn() && (existing().get('userId', existing().get('ownerUid', '')) == request.auth.uid || isAdmin());
+    }
+
+    match /movies/{movieId} {
+      allow read: if existing().get('published', false) == true || existing().get('isPublic', false) == true || (isSignedIn() && (existing().get('ownerUid', '') == request.auth.uid || existing().get('userId', '') == request.auth.uid || existing().get('artistId', '') == request.auth.uid || isAdmin()));
+      allow create: if isAdmin();
+      allow update: if isArtistOrAdmin() && incoming().get('ownerUid', '') == existing().get('ownerUid', '') && incoming().get('userId', '') == existing().get('userId', '') && isSignedIn() && isValidId(movieId) && (existing().ownerUid == request.auth.uid || existing().userId == request.auth.uid || isAdmin());
+      allow delete: if isSignedIn() && isValidId(movieId) && (existing().ownerUid == request.auth.uid || existing().userId == request.auth.uid || isAdmin());
+    }
+
+    match /audit_logs/{logId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn();
+    }
+
+    match /support_tickets/{ticketId} {
+      allow read: if isSignedIn() && (request.auth.uid == resource.data.ownerUid || isAdmin());
+      allow create: if isSignedIn() && request.auth.uid == incoming().ownerUid;
+      allow update: if isSignedIn() && (request.auth.uid == resource.data.ownerUid || isAdmin()) && incoming().ownerUid == existing().ownerUid;
+      allow delete: if isAdmin();
+
+      match /messages/{messageId} {
+        function isTicketMember() {
+          return isSignedIn() && (
+            get(/databases/$(database)/documents/support_tickets/$(ticketId)).data.ownerUid == request.auth.uid ||
+            isAdmin()
+          );
+        }
+        allow read: if isTicketMember();
+        allow create: if isTicketMember() && incoming().senderUid == request.auth.uid &&
+          incoming().content is string && incoming().content.size() > 0 && incoming().content.size() <= 10000 &&
+          incoming().timestamp is timestamp &&
+          (!('senderEmail' in incoming()) || (incoming().senderEmail is string && incoming().senderEmail.size() <= 320)) &&
+          (!('attachmentUrls' in incoming()) || (incoming().attachmentUrls is list && incoming().attachmentUrls.size() <= 5));
+        allow update, delete: if isAdmin();
+      }
+    }
+    match /bug_reports/{reportId} {
+      allow read: if isSignedIn() && (request.auth.uid == resource.data.reporterUid || isAdmin());
+      allow create: if isSignedIn() && request.auth.uid == incoming().reporterUid;
+      allow update: if isSignedIn() && incoming().reporterUid == existing().reporterUid && (request.auth.uid == resource.data.reporterUid || isAdmin());
+      allow delete: if isSignedIn() && (request.auth.uid == resource.data.reporterUid || isAdmin());
+    }
+
+    match /posts/{postId} {
+      allow read: if true;
+      allow create: if isSignedIn() && incoming().authorUid == request.auth.uid;
+      allow update: if isSignedIn() && incoming().authorUid == existing().authorUid &&
+        (request.auth.uid == existing().authorUid || isAdmin());
+      allow delete: if isSignedIn() && (
+        request.auth.uid == resource.data.authorUid ||
+        isAdmin() ||
+        isAdmin()
+      );
+
+      match /comments/{commentId} {
+        allow read: if true;
+        allow create: if isSignedIn() && incoming().authorUid == request.auth.uid;
+        allow delete: if isSignedIn() && (
+          request.auth.uid == resource.data.authorUid ||
+          isAdmin() ||
+          isAdmin()
+        );
+      }
+
+      match /reactions/{userId} {
+        allow read: if true;
+        allow create, update, delete: if isSignedIn() && request.auth.uid == userId;
+      }
+    }
+
+    // Admin explicit collection
+    match /admins/{adminId} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(adminId) && request.auth.token.email_verified == true && request.auth.token.email.lower() == 'batmanbeyond349@gmail.com';
+    }
+  }
+}
