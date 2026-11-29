@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://music.grstudios.shop/sitemap.xml
